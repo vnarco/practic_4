@@ -18,7 +18,6 @@ def array_size():
 
 def create_array(new_array):
     """Создание массива с выбираемым вариантов заполнения"""
-    global flag
     if isinstance(new_array, str):
         print('Не указаны размеры массива.')
         return new_array
@@ -41,11 +40,9 @@ def create_array(new_array):
             print('В массиве могут быть только целые числа')
             return new_array
         print('Значения записаны в массив.')
-        flag = True
         return np.array(values)
     elif choice_create == '2':
         print('Массив заполнен автоматически.')
-        flag = True
         return np.random.randint(0, 101, new_array.shape)
     elif choice_create == '3':
         return new_array
@@ -118,8 +115,9 @@ def functions(new_array):
 
 def menu():
     """Меню программы"""
+    array = ''
+    array_is_full = False
     while True:
-        global array, flag
         print('\nВыбор действий:\n'
               '1 - Ввод размера\n'
               '2 - Создание массива\n'
@@ -130,19 +128,22 @@ def menu():
         if choice == '1':
             array = array_size()
             if isinstance(array, np.ndarray):
-                flag = False
+                array_is_full = False
                 print('Размеры массивы зафиксированы.')
             else:
                 print(array)
         elif choice == '2':
+            old_array = array
             array = create_array(array)
+            if old_array != array:
+                array_is_full = True
         elif choice == '3':
-            if flag:
+            if array_is_full:
                 print_array(array)
             else:
                 print('Массив не был создан.')
         elif choice == '4':
-            if flag:
+            if array_is_full:
                 array = functions(array)
             else:
                 print('Массив не был создан.')
@@ -150,8 +151,4 @@ def menu():
             sys.exit()
         else:
             print('Неверная команда.')
-
-
-array = ''
-flag = False
 menu()
